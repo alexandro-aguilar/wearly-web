@@ -20,6 +20,9 @@ import { Route as AppInventoryRouteImport } from './routes/_app/inventory'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
 import { Route as AppCustomersRouteImport } from './routes/_app/customers'
 import { Route as AppCatalogProductsRouteImport } from './routes/_app/catalog.products'
+import { Route as AppCatalogProductsNewRouteImport } from './routes/_app/catalog.products.new'
+import { Route as AppCatalogProductsProductIdRouteImport } from './routes/_app/catalog.products.$productId'
+import { Route as AppCatalogProductsProductIdEditRouteImport } from './routes/_app/catalog.products.$productId.edit'
 
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
@@ -75,6 +78,23 @@ const AppCatalogProductsRoute = AppCatalogProductsRouteImport.update({
   path: '/catalog/products',
   getParentRoute: () => AppRoute,
 } as any)
+const AppCatalogProductsNewRoute = AppCatalogProductsNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AppCatalogProductsRoute,
+} as any)
+const AppCatalogProductsProductIdRoute =
+  AppCatalogProductsProductIdRouteImport.update({
+    id: '/$productId',
+    path: '/$productId',
+    getParentRoute: () => AppCatalogProductsRoute,
+  } as any)
+const AppCatalogProductsProductIdEditRoute =
+  AppCatalogProductsProductIdEditRouteImport.update({
+    id: '/edit',
+    path: '/edit',
+    getParentRoute: () => AppCatalogProductsProductIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -86,7 +106,10 @@ export interface FileRoutesByFullPath {
   '/reports': typeof AppReportsRoute
   '/sales': typeof AppSalesRoute
   '/settings': typeof AppSettingsRoute
-  '/catalog/products': typeof AppCatalogProductsRoute
+  '/catalog/products': typeof AppCatalogProductsRouteWithChildren
+  '/catalog/products/$productId': typeof AppCatalogProductsProductIdRouteWithChildren
+  '/catalog/products/new': typeof AppCatalogProductsNewRoute
+  '/catalog/products/$productId/edit': typeof AppCatalogProductsProductIdEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -98,7 +121,10 @@ export interface FileRoutesByTo {
   '/reports': typeof AppReportsRoute
   '/sales': typeof AppSalesRoute
   '/settings': typeof AppSettingsRoute
-  '/catalog/products': typeof AppCatalogProductsRoute
+  '/catalog/products': typeof AppCatalogProductsRouteWithChildren
+  '/catalog/products/$productId': typeof AppCatalogProductsProductIdRouteWithChildren
+  '/catalog/products/new': typeof AppCatalogProductsNewRoute
+  '/catalog/products/$productId/edit': typeof AppCatalogProductsProductIdEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -112,7 +138,10 @@ export interface FileRoutesById {
   '/_app/reports': typeof AppReportsRoute
   '/_app/sales': typeof AppSalesRoute
   '/_app/settings': typeof AppSettingsRoute
-  '/_app/catalog/products': typeof AppCatalogProductsRoute
+  '/_app/catalog/products': typeof AppCatalogProductsRouteWithChildren
+  '/_app/catalog/products/$productId': typeof AppCatalogProductsProductIdRouteWithChildren
+  '/_app/catalog/products/new': typeof AppCatalogProductsNewRoute
+  '/_app/catalog/products/$productId/edit': typeof AppCatalogProductsProductIdEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -127,6 +156,9 @@ export interface FileRouteTypes {
     | '/sales'
     | '/settings'
     | '/catalog/products'
+    | '/catalog/products/$productId'
+    | '/catalog/products/new'
+    | '/catalog/products/$productId/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -139,6 +171,9 @@ export interface FileRouteTypes {
     | '/sales'
     | '/settings'
     | '/catalog/products'
+    | '/catalog/products/$productId'
+    | '/catalog/products/new'
+    | '/catalog/products/$productId/edit'
   id:
     | '__root__'
     | '/'
@@ -152,6 +187,9 @@ export interface FileRouteTypes {
     | '/_app/sales'
     | '/_app/settings'
     | '/_app/catalog/products'
+    | '/_app/catalog/products/$productId'
+    | '/_app/catalog/products/new'
+    | '/_app/catalog/products/$productId/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -239,8 +277,57 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCatalogProductsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/catalog/products/new': {
+      id: '/_app/catalog/products/new'
+      path: '/new'
+      fullPath: '/catalog/products/new'
+      preLoaderRoute: typeof AppCatalogProductsNewRouteImport
+      parentRoute: typeof AppCatalogProductsRoute
+    }
+    '/_app/catalog/products/$productId': {
+      id: '/_app/catalog/products/$productId'
+      path: '/$productId'
+      fullPath: '/catalog/products/$productId'
+      preLoaderRoute: typeof AppCatalogProductsProductIdRouteImport
+      parentRoute: typeof AppCatalogProductsRoute
+    }
+    '/_app/catalog/products/$productId/edit': {
+      id: '/_app/catalog/products/$productId/edit'
+      path: '/edit'
+      fullPath: '/catalog/products/$productId/edit'
+      preLoaderRoute: typeof AppCatalogProductsProductIdEditRouteImport
+      parentRoute: typeof AppCatalogProductsProductIdRoute
+    }
   }
 }
+
+interface AppCatalogProductsProductIdRouteChildren {
+  AppCatalogProductsProductIdEditRoute: typeof AppCatalogProductsProductIdEditRoute
+}
+
+const AppCatalogProductsProductIdRouteChildren: AppCatalogProductsProductIdRouteChildren =
+  {
+    AppCatalogProductsProductIdEditRoute: AppCatalogProductsProductIdEditRoute,
+  }
+
+const AppCatalogProductsProductIdRouteWithChildren =
+  AppCatalogProductsProductIdRoute._addFileChildren(
+    AppCatalogProductsProductIdRouteChildren,
+  )
+
+interface AppCatalogProductsRouteChildren {
+  AppCatalogProductsProductIdRoute: typeof AppCatalogProductsProductIdRouteWithChildren
+  AppCatalogProductsNewRoute: typeof AppCatalogProductsNewRoute
+}
+
+const AppCatalogProductsRouteChildren: AppCatalogProductsRouteChildren = {
+  AppCatalogProductsProductIdRoute:
+    AppCatalogProductsProductIdRouteWithChildren,
+  AppCatalogProductsNewRoute: AppCatalogProductsNewRoute,
+}
+
+const AppCatalogProductsRouteWithChildren =
+  AppCatalogProductsRoute._addFileChildren(AppCatalogProductsRouteChildren)
 
 interface AppRouteChildren {
   AppCustomersRoute: typeof AppCustomersRoute
@@ -250,7 +337,7 @@ interface AppRouteChildren {
   AppReportsRoute: typeof AppReportsRoute
   AppSalesRoute: typeof AppSalesRoute
   AppSettingsRoute: typeof AppSettingsRoute
-  AppCatalogProductsRoute: typeof AppCatalogProductsRoute
+  AppCatalogProductsRoute: typeof AppCatalogProductsRouteWithChildren
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -261,7 +348,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppReportsRoute: AppReportsRoute,
   AppSalesRoute: AppSalesRoute,
   AppSettingsRoute: AppSettingsRoute,
-  AppCatalogProductsRoute: AppCatalogProductsRoute,
+  AppCatalogProductsRoute: AppCatalogProductsRouteWithChildren,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
