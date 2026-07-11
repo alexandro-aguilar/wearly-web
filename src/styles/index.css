@@ -151,6 +151,25 @@ h1 {
   margin-left: auto;
 }
 
+.store-context select {
+  min-height: 2.75rem;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: CanvasText;
+  background: var(--color-surface);
+  font: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .icon-button {
   border: 0;
   color: CanvasText;
@@ -191,6 +210,23 @@ h1 {
   padding: var(--spacing-lg);
 }
 
+.session-state {
+  display: grid;
+  min-height: 100vh;
+  place-content: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  text-align: center;
+}
+
+.session-state p {
+  margin: 0;
+}
+
+.form-error {
+  color: CanvasText;
+}
+
 .page {
   width: min(100%, 75rem);
   margin: 0 auto;
@@ -203,7 +239,19 @@ h1 {
   }
 
   .sidebar {
-    display: none;
+    position: fixed;
+    z-index: 5;
+    top: 4rem;
+    bottom: 0;
+    left: 0;
+    width: min(20rem, calc(100vw - var(--spacing-lg)));
+    transform: translateX(-110%);
+    transition: transform 180ms ease-out;
+    box-shadow: var(--shadow-card);
+  }
+
+  .sidebar-open {
+    transform: translateX(0);
   }
 }
 
