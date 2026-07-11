@@ -32,6 +32,7 @@ without technical training.
 | Point of sale and checkout | [pos.md](pos.md) |
 | Promotions | [promotions.md](promotions.md) |
 | Customers and reports | [customers-and-reports.md](customers-and-reports.md) |
+| Versioned frontend–backend interface | [api-v1-contract.md](api-v1-contract.md) |
 | Missing decisions and backend contracts | [open-questions.md](open-questions.md) |
 
 ## Priority

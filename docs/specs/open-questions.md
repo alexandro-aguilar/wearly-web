@@ -1,7 +1,9 @@
 # Open Questions and Required Contracts
 
-These decisions are intentionally not inferred from the handoff. They should be
-resolved before the affected implementation is considered ready.
+These decisions are intentionally not inferred from the handoff. The provisional
+defaults and endpoint shapes live in the versioned
+[API v1 contract](api-v1-contract.md); items still marked **Open** below require
+product or Wearly Services confirmation before the affected feature is enabled.
 
 ## Product and navigation
 
@@ -81,4 +83,3 @@ resolved before the affected implementation is considered ready.
 3. Whether customer create/edit or checkout association is in MVP.
 4. Report date filters, comparison, pagination, drill-down, and export.
 5. Definition of revenue attributed to a promotion and inventory valuation.
-

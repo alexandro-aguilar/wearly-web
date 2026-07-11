@@ -53,6 +53,8 @@ Zustand only where ADR 0002 permits it.
 
 ### Deliverables
 
+- Versioned [API v1 contract](specs/api-v1-contract.md) agreed with Wearly
+  Services, including contract fixtures for MSW.
 - Environment schema and documented `.env.example`.
 - Shared HTTP client with request cancellation and safe error normalization.
 - Domain query-key conventions and cache defaults.
@@ -256,4 +258,3 @@ Keep pull requests to one observable vertical slice. Each pull request includes:
 - Solution and important accessibility behavior.
 - Validation evidence and screenshots for UI changes.
 - Risks, known limitations, and follow-up work.
-
