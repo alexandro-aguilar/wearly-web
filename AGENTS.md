@@ -260,3 +260,35 @@ When multiple implementations are valid, prefer the solution that is:
 5. Accessible
 6. Type-safe
 7. Easy to maintain
+
+# Design Documentation
+
+For any UI, styling, component, accessibility, or user-facing copy change:
+
+1. Read `docs/design/DESIGN_SYSTEM.md`.
+2. Read `docs/design/DESIGN_RULES.md`.
+3. Read only the additional documents relevant to the change.
+
+Relevant references:
+
+- Colors and themes: `docs/design/COLORS.md`
+- Design tokens: `docs/design/TOKENS.md`
+- Typography: `docs/design/TYPOGRAPHY.md`
+- Spacing and layout:
+  - `docs/design/SPACING.md`
+  - `docs/design/LAYOUT.md`
+- Components and UI states:
+  - `docs/design/COMPONENTS.md`
+  - `docs/design/STATES.md`
+- Forms: `docs/design/FORMS.md`
+- Accessibility: `docs/design/ACCESSIBILITY.md`
+- Motion: `docs/design/MOTION.md`
+- Icons: `docs/design/ICONOGRAPHY.md`
+- Shadows and depth: `docs/design/ELEVATION.md`
+- Brand and voice:
+  - `docs/design/BRAND.md`
+  - `docs/design/VOICE.md`
+
+Treat these documents as the source of truth. Follow existing implementation
+when documentation is silent. If documentation conflicts with the code,
+identify the conflict before introducing a new pattern.
