@@ -6,6 +6,9 @@ Draft specification derived from `Handoff.md`. These documents define the MVP
 frontend behavior. The handoff remains the product source; the design documents
 under `docs/design/` remain the visual source of truth.
 
+Delivery sequencing and phase gates are defined in the
+[implementation plan](../IMPLEMENTATION_PLAN.md).
+
 ## Product outcome
 
 Wearly Web is a touch-first POS and retail-management application for small and
@@ -69,4 +72,3 @@ A feature is complete when:
   browsers.
 - Raw API errors are never displayed.
 - Repository test, typecheck, lint, and build commands pass.
-

@@ -1,0 +1,8 @@
+dist
+coverage
+node_modules
+src/routeTree.gen.ts
+graphify-out
+AGENTS.md
+Handoff.md
+docs
