@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest'
-
-import { queryKeys } from './query-keys'
-
+import { queryKeys } from '../../../shared/api/query-keys'
 describe('queryKeys', () => {
   it('scopes store-owned data and resource details by stable identifiers', () => {
     expect(

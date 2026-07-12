@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest'
-
-import { ApiClientError } from '../shared/api/api-client'
-import { shouldRetryReadRequest } from './query-client'
-
+import { ApiClientError } from '../../shared/api/api-client'
+import { shouldRetryReadRequest } from '../../app/query-client'
 describe('shouldRetryReadRequest', () => {
   it('retries only the first transient API failure', () => {
     expect(
@@ -16,7 +14,6 @@ describe('shouldRetryReadRequest', () => {
       ),
     ).toBe(true)
   })
-
   it('does not retry validation, authorization, or repeated failures', () => {
     expect(
       shouldRetryReadRequest(

@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest'
-
-import { navigationForRole } from './permissions'
-
+import { navigationForRole } from '../../../features/auth/permissions'
 describe('navigationForRole', () => {
   it('keeps manager-only inventory management out of cashier navigation', () => {
     expect(
@@ -11,7 +9,6 @@ describe('navigationForRole', () => {
       'Sales',
     )
   })
-
   it('provides the full management navigation to an admin', () => {
     expect(navigationForRole('ADMIN').map((item) => item.label)).toEqual([
       'Dashboard',

@@ -1,21 +1,15 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-
-import { ProductList } from './product-list'
-
+import { ProductList } from '../../../features/catalog/components/product-list'
 describe('ProductList', () => {
   it('distinguishes an empty catalog from a filtered no-results state', () => {
     const { rerender } = render(
       <ProductList products={[]} hasCriteria={false} />,
     )
-
     expect(screen.getByText('Your catalog is empty.')).toBeVisible()
-
     rerender(<ProductList products={[]} hasCriteria />)
-
     expect(screen.getByText('No products match these filters.')).toBeVisible()
   })
-
   it('exposes a product detail link and text status', () => {
     render(
       <ProductList
@@ -31,7 +25,6 @@ describe('ProductList', () => {
         ]}
       />,
     )
-
     expect(screen.getByRole('link', { name: 'Linen shirt' })).toHaveAttribute(
       'href',
       '/catalog/products/product_1',
