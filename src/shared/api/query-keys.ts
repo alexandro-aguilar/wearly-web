@@ -19,6 +19,10 @@ export const queryKeys = {
       ['inventory', 'movements', storeId, filters] as const,
   },
   sales: {
+    variants: (storeId: string, query: string) =>
+      ['sales', 'variants', storeId, query] as const,
+    quote: (storeId: string, items: unknown, manualDiscount?: unknown) =>
+      ['sales', 'quote', storeId, items, manualDiscount] as const,
     detail: (storeId: string, saleId: string) =>
       ['sales', 'detail', storeId, saleId] as const,
   },

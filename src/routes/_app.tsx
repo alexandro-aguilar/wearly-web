@@ -13,6 +13,7 @@ import { navigationForRole } from '../features/auth/permissions'
 import { SessionGate } from '../features/auth/session-gate'
 import { sessionSchema } from '../features/auth/session'
 import { useSession } from '../features/auth/use-session'
+import { useCartStore } from '../features/sales/cart-store'
 import { queryKeys } from '../shared/api/query-keys'
 
 function AppLayout() {
@@ -22,6 +23,9 @@ function AppLayout() {
   const [navigationOpen, setNavigationOpen] = useState(false)
   const [isChangingStore, setIsChangingStore] = useState(false)
   const [storeError, setStoreError] = useState(false)
+  const [pendingStoreId, setPendingStoreId] = useState<string>()
+  const cartItems = useCartStore((state) => state.items)
+  const clearCart = useCartStore((state) => state.clear)
 
   const state = session.isPending
     ? 'loading'
@@ -35,7 +39,7 @@ function AppLayout() {
     return <Navigate to="/login" search={{ redirect: currentPath }} />
   }
 
-  async function changeStore(storeId: string) {
+  async function changeStore(storeId: string, discardCart = false) {
     setIsChangingStore(true)
     setStoreError(false)
     try {
@@ -55,11 +59,20 @@ function AppLayout() {
         predicate: (query) => query.queryKey[0] !== 'session',
       })
       queryClient.setQueryData(queryKeys.session.current(), nextSession)
+      if (discardCart) clearCart()
     } catch {
       setStoreError(true)
     } finally {
       setIsChangingStore(false)
     }
+  }
+
+  function requestStoreChange(storeId: string) {
+    if (cartItems.length > 0) {
+      setPendingStoreId(storeId)
+      return
+    }
+    void changeStore(storeId)
   }
 
   function signOut() {
@@ -99,7 +112,7 @@ function AppLayout() {
                 disabled={
                   isChangingStore || session.data.availableStores.length < 2
                 }
-                onChange={(event) => void changeStore(event.target.value)}
+                onChange={(event) => requestStoreChange(event.target.value)}
               >
                 {session.data.availableStores.map((store) => (
                   <option key={store.id} value={store.id}>
@@ -116,6 +129,38 @@ function AppLayout() {
             <p className="form-error" role="status">
               We could not change stores. Try again.
             </p>
+          )}
+          {pendingStoreId && (
+            <div
+              className="store-change-dialog"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="store-change-title"
+            >
+              <h2 id="store-change-title">Discard current cart?</h2>
+              <p>
+                Changing stores clears the current cart because carts are scoped
+                to a store.
+              </p>
+              <button
+                type="button"
+                disabled={isChangingStore}
+                onClick={() => {
+                  void changeStore(pendingStoreId, true)
+                  setPendingStoreId(undefined)
+                }}
+              >
+                Discard cart and change store
+              </button>
+              <button
+                type="button"
+                className="secondary-action"
+                disabled={isChangingStore}
+                onClick={() => setPendingStoreId(undefined)}
+              >
+                Keep current store
+              </button>
+            </div>
           )}
         </header>
         <aside
