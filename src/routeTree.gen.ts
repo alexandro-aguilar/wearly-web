@@ -20,6 +20,7 @@ import { Route as AppInventoryRouteImport } from './routes/_app/inventory'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
 import { Route as AppCustomersRouteImport } from './routes/_app/customers'
 import { Route as AppSalesSaleIdRouteImport } from './routes/_app/sales.$saleId'
+import { Route as AppPromotionsNewRouteImport } from './routes/_app/promotions.new'
 import { Route as AppCatalogProductsRouteImport } from './routes/_app/catalog.products'
 import { Route as AppCatalogProductsNewRouteImport } from './routes/_app/catalog.products.new'
 import { Route as AppCatalogProductsProductIdRouteImport } from './routes/_app/catalog.products.$productId'
@@ -79,6 +80,11 @@ const AppSalesSaleIdRoute = AppSalesSaleIdRouteImport.update({
   path: '/$saleId',
   getParentRoute: () => AppSalesRoute,
 } as any)
+const AppPromotionsNewRoute = AppPromotionsNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AppPromotionsRoute,
+} as any)
 const AppCatalogProductsRoute = AppCatalogProductsRouteImport.update({
   id: '/catalog/products',
   path: '/catalog/products',
@@ -108,11 +114,12 @@ export interface FileRoutesByFullPath {
   '/customers': typeof AppCustomersRoute
   '/dashboard': typeof AppDashboardRoute
   '/inventory': typeof AppInventoryRoute
-  '/promotions': typeof AppPromotionsRoute
+  '/promotions': typeof AppPromotionsRouteWithChildren
   '/reports': typeof AppReportsRoute
   '/sales': typeof AppSalesRouteWithChildren
   '/settings': typeof AppSettingsRoute
   '/catalog/products': typeof AppCatalogProductsRouteWithChildren
+  '/promotions/new': typeof AppPromotionsNewRoute
   '/sales/$saleId': typeof AppSalesSaleIdRoute
   '/catalog/products/$productId': typeof AppCatalogProductsProductIdRouteWithChildren
   '/catalog/products/new': typeof AppCatalogProductsNewRoute
@@ -124,11 +131,12 @@ export interface FileRoutesByTo {
   '/customers': typeof AppCustomersRoute
   '/dashboard': typeof AppDashboardRoute
   '/inventory': typeof AppInventoryRoute
-  '/promotions': typeof AppPromotionsRoute
+  '/promotions': typeof AppPromotionsRouteWithChildren
   '/reports': typeof AppReportsRoute
   '/sales': typeof AppSalesRouteWithChildren
   '/settings': typeof AppSettingsRoute
   '/catalog/products': typeof AppCatalogProductsRouteWithChildren
+  '/promotions/new': typeof AppPromotionsNewRoute
   '/sales/$saleId': typeof AppSalesSaleIdRoute
   '/catalog/products/$productId': typeof AppCatalogProductsProductIdRouteWithChildren
   '/catalog/products/new': typeof AppCatalogProductsNewRoute
@@ -142,11 +150,12 @@ export interface FileRoutesById {
   '/_app/customers': typeof AppCustomersRoute
   '/_app/dashboard': typeof AppDashboardRoute
   '/_app/inventory': typeof AppInventoryRoute
-  '/_app/promotions': typeof AppPromotionsRoute
+  '/_app/promotions': typeof AppPromotionsRouteWithChildren
   '/_app/reports': typeof AppReportsRoute
   '/_app/sales': typeof AppSalesRouteWithChildren
   '/_app/settings': typeof AppSettingsRoute
   '/_app/catalog/products': typeof AppCatalogProductsRouteWithChildren
+  '/_app/promotions/new': typeof AppPromotionsNewRoute
   '/_app/sales/$saleId': typeof AppSalesSaleIdRoute
   '/_app/catalog/products/$productId': typeof AppCatalogProductsProductIdRouteWithChildren
   '/_app/catalog/products/new': typeof AppCatalogProductsNewRoute
@@ -165,6 +174,7 @@ export interface FileRouteTypes {
     | '/sales'
     | '/settings'
     | '/catalog/products'
+    | '/promotions/new'
     | '/sales/$saleId'
     | '/catalog/products/$productId'
     | '/catalog/products/new'
@@ -181,6 +191,7 @@ export interface FileRouteTypes {
     | '/sales'
     | '/settings'
     | '/catalog/products'
+    | '/promotions/new'
     | '/sales/$saleId'
     | '/catalog/products/$productId'
     | '/catalog/products/new'
@@ -198,6 +209,7 @@ export interface FileRouteTypes {
     | '/_app/sales'
     | '/_app/settings'
     | '/_app/catalog/products'
+    | '/_app/promotions/new'
     | '/_app/sales/$saleId'
     | '/_app/catalog/products/$productId'
     | '/_app/catalog/products/new'
@@ -289,6 +301,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSalesSaleIdRouteImport
       parentRoute: typeof AppSalesRoute
     }
+    '/_app/promotions/new': {
+      id: '/_app/promotions/new'
+      path: '/new'
+      fullPath: '/promotions/new'
+      preLoaderRoute: typeof AppPromotionsNewRouteImport
+      parentRoute: typeof AppPromotionsRoute
+    }
     '/_app/catalog/products': {
       id: '/_app/catalog/products'
       path: '/catalog/products'
@@ -319,6 +338,18 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface AppPromotionsRouteChildren {
+  AppPromotionsNewRoute: typeof AppPromotionsNewRoute
+}
+
+const AppPromotionsRouteChildren: AppPromotionsRouteChildren = {
+  AppPromotionsNewRoute: AppPromotionsNewRoute,
+}
+
+const AppPromotionsRouteWithChildren = AppPromotionsRoute._addFileChildren(
+  AppPromotionsRouteChildren,
+)
 
 interface AppSalesRouteChildren {
   AppSalesSaleIdRoute: typeof AppSalesSaleIdRoute
@@ -364,7 +395,7 @@ interface AppRouteChildren {
   AppCustomersRoute: typeof AppCustomersRoute
   AppDashboardRoute: typeof AppDashboardRoute
   AppInventoryRoute: typeof AppInventoryRoute
-  AppPromotionsRoute: typeof AppPromotionsRoute
+  AppPromotionsRoute: typeof AppPromotionsRouteWithChildren
   AppReportsRoute: typeof AppReportsRoute
   AppSalesRoute: typeof AppSalesRouteWithChildren
   AppSettingsRoute: typeof AppSettingsRoute
@@ -375,7 +406,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppCustomersRoute: AppCustomersRoute,
   AppDashboardRoute: AppDashboardRoute,
   AppInventoryRoute: AppInventoryRoute,
-  AppPromotionsRoute: AppPromotionsRoute,
+  AppPromotionsRoute: AppPromotionsRouteWithChildren,
   AppReportsRoute: AppReportsRoute,
   AppSalesRoute: AppSalesRouteWithChildren,
   AppSettingsRoute: AppSettingsRoute,
