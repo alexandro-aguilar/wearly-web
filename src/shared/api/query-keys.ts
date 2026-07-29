@@ -35,6 +35,8 @@ export const queryKeys = {
       ['customers', 'list', storeId, filters] as const,
     detail: (storeId: string, customerId: string) =>
       ['customers', 'detail', storeId, customerId] as const,
+    sales: (storeId: string, customerId: string) =>
+      ['customers', 'sales', storeId, customerId] as const,
   },
   reports: {
     list: (storeId: string, filters: ListFilters) =>
