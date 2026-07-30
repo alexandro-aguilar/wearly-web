@@ -210,6 +210,36 @@ h1 {
   padding: var(--spacing-lg);
 }
 
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+}
+
+.report-panel {
+  min-width: 0;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-elevated);
+  box-shadow: var(--shadow-card);
+}
+
+.report-panel h2 {
+  margin-top: 0;
+}
+
+.report-panel table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.report-panel th,
+.report-panel td {
+  padding: var(--spacing-sm);
+  text-align: left;
+}
+
 .session-state {
   display: grid;
   min-height: 100vh;

@@ -41,5 +41,10 @@ export const queryKeys = {
   reports: {
     list: (storeId: string, filters: ListFilters) =>
       ['reports', 'list', storeId, filters] as const,
+    salesOverview: (storeId: string, filters: ListFilters) =>
+      ['reports', 'sales-overview', storeId, filters] as const,
+    bestSellers: (storeId: string, filters: ListFilters) =>
+      ['reports', 'best-sellers', storeId, filters] as const,
+    lowStock: (storeId: string) => ['reports', 'low-stock', storeId] as const,
   },
 } as const
